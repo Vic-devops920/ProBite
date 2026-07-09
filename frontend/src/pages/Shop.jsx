@@ -20,24 +20,11 @@ export default function Shop() {
   }, [products, active]);
 
   return (
-    <div
-      className="container"
-      style={{
-        paddingTop: 48,
-        paddingBottom: 96,
-        maxWidth: 1400,
-        marginInline: "auto",
-      }}
-    >
+    <div className="container py-12 max-w-[1400px] mx-auto px-6 md:px-12 lg:px-24">
       {/* HEADER */}
-      <div style={{ marginBottom: 48, maxWidth: 640 }}>
-        <div className="eyebrow section-eyebrow">The menu</div>
-        <h1
-          style={{
-            fontSize: "clamp(48px, 8vw, 80px)",
-            lineHeight: 0.95,
-          }}
-        >
+      <div className="mb-12 max-w-[640px]">
+        <div className="eyebrow mb-3 block">The menu</div>
+        <h1 className="text-5xl md:text-7xl lg:text-8xl font-display text-primary leading-[0.95] tracking-tight">
           Every bite,
           <br />
           a small celebration.
@@ -45,12 +32,16 @@ export default function Shop() {
       </div>
 
       {/* FILTERS */}
-      <div className="filters">
+      <div className="flex flex-wrap gap-2 pb-6 border-b border-border mb-12">
         {categories.map((c) => (
           <button
             key={c}
             onClick={() => setActive(c)}
-            className={`filter-btn${active === c ? " active" : ""}`}
+            className={`px-5 py-2 border text-[11px] tracking-[0.2em] uppercase rounded-sm transition-all duration-200 ${
+              active === c
+                ? "bg-primary text-primary-fg border-primary"
+                : "border-border text-primary bg-transparent hover:border-primary"
+            }`}
           >
             {c}
           </button>
@@ -59,17 +50,11 @@ export default function Shop() {
 
       {/* PRODUCT GRID */}
       {filtered.length === 0 ? (
-        <div
-          style={{
-            textAlign: "center",
-            padding: "96px 0",
-            color: "var(--muted-fg)",
-          }}
-        >
+        <div className="text-center py-24 text-muted-fg">
           No products in this category yet.
         </div>
       ) : (
-        <div className="product-grid">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
           {filtered.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}

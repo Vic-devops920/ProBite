@@ -17,15 +17,15 @@ export default function Footer() {
   if (!content) return null;
 
   return (
-    <footer className="footer">
-      <div className="footer-grid container">
+    <footer className="bg-primary text-primary-fg mt-32">
+      <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr] gap-12 py-20 max-w-[1400px] mx-auto px-6 md:px-12 lg:px-24">
         {/* BRAND */}
         <div>
-          <div className="footer-brand font-display">ProBites</div>
-          <p className="footer-brand-tag">
+          <div className="text-4xl font-display mb-3 text-primary-fg">ProBites</div>
+          <p className="text-[11px] tracking-[0.3em] uppercase opacity-80 mb-6">
             …{content.tagline || "Delicious moments, beautifully crafted"}
           </p>
-          <p className="footer-desc">
+          <p className="opacity-70 max-w-[440px] text-sm leading-relaxed">
             Premium snacks, cakes and parfaits — handcrafted with love in Abuja
             and delivered to your door.
           </p>
@@ -33,41 +33,42 @@ export default function Footer() {
 
         {/* EXPLORE */}
         <div>
-          <h3>Explore</h3>
-          <ul>
-            <li><Link to="/shop">Shop</Link></li>
-            <li><Link to="/about">About</Link></li>
-            <li><Link to="/contact">Contact</Link></li>
-            <li><Link to="/admin/login">Admin</Link></li>
+          <h3 className="text-inherit font-inherit text-[11px] tracking-[0.25em] uppercase opacity-60 mb-4 font-medium">Explore</h3>
+          <ul className="list-none p-0 m-0 flex flex-col gap-3">
+            <li className="flex items-start gap-2 text-sm opacity-90"><Link to="/shop" className="hover:underline">Shop</Link></li>
+            <li className="flex items-start gap-2 text-sm opacity-90"><Link to="/about" className="hover:underline">About</Link></li>
+            <li className="flex items-start gap-2 text-sm opacity-90"><Link to="/contact" className="hover:underline">Contact</Link></li>
+            <li className="flex items-start gap-2 text-sm opacity-90"><Link to="/admin/login" className="hover:underline">Admin</Link></li>
           </ul>
         </div>
 
         {/* VISIT */}
         <div>
-          <h3>Visit</h3>
-          <ul>
-            <li>
+          <h3 className="text-inherit font-inherit text-[11px] tracking-[0.25em] uppercase opacity-60 mb-4 font-medium">Visit</h3>
+          <ul className="list-none p-0 m-0 flex flex-col gap-3">
+            <li className="flex items-start gap-2 text-sm opacity-90">
               <MapPin size={14} strokeWidth={1.5} />
               <span>{content.business_address || "Abuja, Nigeria"}</span>
             </li>
 
-            <li>
+            <li className="flex items-start gap-2 text-sm opacity-90">
               <Phone size={14} strokeWidth={1.5} />
-              {content.business_phone || "N/A"}
+              <span>{content.business_phone || "N/A"}</span>
             </li>
 
-            <li>
+            <li className="flex items-start gap-2 text-sm opacity-90">
               <Mail size={14} strokeWidth={1.5} />
-              {content.business_email || "N/A"}
+              <span>{content.business_email || "N/A"}</span>
             </li>
 
-            <li className="footer-socials">
+            <li className="flex gap-4 items-center mt-2">
               {content.instagram && (
                 <a
                   href={`https://instagram.com/${content.instagram}`}
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Instagram"
+                  className="hover:opacity-80"
                 >
                   <FaInstagram size={18} />
                 </a>
@@ -79,6 +80,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Facebook"
+                  className="hover:opacity-80"
                 >
                   <FaFacebook size={18} />
                 </a>
@@ -88,7 +90,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="footer-bottom">
+      <div className="border-t border-white/20 py-6 text-xs opacity-60 flex justify-between gap-2 flex-wrap max-w-[1400px] mx-auto px-6 md:px-12 lg:px-24">
         <div>© {new Date().getFullYear()} ProBites Signature. All rights reserved.</div>
         <div>Bites that speak class.</div>
       </div>

@@ -40,19 +40,19 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="container login-wrap">
-      <form onSubmit={submit} className="login-card">
-        <div className="login-icon">
+    <div className="container min-h-[80vh] flex items-center justify-center py-20">
+      <form onSubmit={submit} className="w-full max-w-[440px] bg-card border border-border p-10 rounded-sm shadow-md">
+        <div className="w-12 h-12 rounded-sm bg-secondary/60 text-primary flex items-center justify-center mb-6 shadow-sm">
           <Lock size={20} strokeWidth={1.5} />
         </div>
 
-        <h1 style={{ fontSize: 36, marginBottom: 8 }}>Admin</h1>
+        <h1 className="text-4xl font-display mb-2 text-primary">Admin</h1>
 
-        <p className="muted text-sm mb-8">
+        <p className="text-sm text-muted-fg mb-8">
           Sign in to manage products, orders and live content.
         </p>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <div className="flex flex-col gap-5">
           <div>
             <label className="label">Email</label>
             <input
@@ -77,7 +77,7 @@ export default function AdminLogin() {
             />
           </div>
 
-          {err && <div className="login-error">{err}</div>}
+          {err && <div className="text-destructive text-sm">{err}</div>}
 
           <button type="submit" disabled={busy} className="btn btn-primary btn-full">
             {busy ? "Signing in…" : "Sign in"}

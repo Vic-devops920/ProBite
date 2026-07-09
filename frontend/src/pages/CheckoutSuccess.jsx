@@ -65,18 +65,17 @@ export default function CheckoutSuccess() {
   }, [poll]);
 
   return (
-    <div className="container cs-wrap">
-      <div className="cs-card">
+    <div className="container min-h-[60vh] flex items-center justify-center py-24">
+      <div className="max-w-[500px] w-full text-center bg-card border border-border p-12 rounded-sm shadow-md">
         {status === "checking" && (
           <>
             <Loader2
               size={48}
               strokeWidth={1.5}
-              className="spin"
-              style={{ margin: "0 auto 24px", color: "var(--primary)" }}
+              className="spin mx-auto mb-6 text-primary"
             />
-            <h1 style={{ fontSize: 28, marginBottom: 12 }}>Confirming your payment…</h1>
-            <p className="muted" style={{ fontSize: 14 }}>
+            <h1 className="text-3xl font-display mb-3 text-primary">Confirming your payment…</h1>
+            <p className="text-sm text-muted-fg">
               Hold tight, this only takes a moment.
             </p>
           </>
@@ -84,21 +83,18 @@ export default function CheckoutSuccess() {
 
         {status === "paid" && (
           <>
-            <div className="cs-icon-wrap">
+            <div className="w-16 h-16 rounded-full bg-primary text-primary-fg mx-auto mb-6 flex items-center justify-center shadow-inner">
               <Check size={28} strokeWidth={2} />
             </div>
 
-            <h1 style={{ fontSize: 36, marginBottom: 12 }}>Thank you!</h1>
+            <h1 className="text-4xl font-display mb-3 text-primary">Thank you!</h1>
 
-            <p className="muted" style={{ marginBottom: 24 }}>
+            <p className="text-sm text-muted-fg mb-6">
               Your order has been received. We&apos;ll reach out shortly to confirm delivery details.
             </p>
 
             {info?.amount_total != null && (
-              <div
-                className="font-display"
-                style={{ fontSize: 26, color: "var(--primary)", marginBottom: 32 }}
-              >
+              <div className="font-display text-3xl text-primary mb-8">
                 {formatNaira(info.amount_total)}
               </div>
             )}
@@ -114,14 +110,14 @@ export default function CheckoutSuccess() {
             <AlertCircle
               size={48}
               strokeWidth={1.5}
-              style={{ margin: "0 auto 24px", color: "var(--destructive)" }}
+              className="mx-auto mb-6 text-destructive"
             />
 
-            <h1 style={{ fontSize: 28, marginBottom: 12 }}>
+            <h1 className="text-3xl font-display mb-3 text-primary">
               {status === "expired" ? "Session expired" : "Something went wrong"}
             </h1>
 
-            <p className="muted" style={{ marginBottom: 24 }}>
+            <p className="text-sm text-muted-fg mb-6">
               Please try placing your order again.
             </p>
 

@@ -9,31 +9,35 @@ export default function ProductCard({ product }) {
   const { image_url, name, description, price, available, category } = product;
 
   return (
-    <article className="product-card">
-      <div className="product-img-wrap">
+    <article className="group flex flex-col hover:shadow-lg transition-shadow duration-300 p-2 rounded-lg bg-card border border-border">
+      <div className="relative aspect-[4/5] overflow-hidden bg-secondary rounded-md">
         <img
           src={image_url}
           alt={name}
-          className="product-img"
+          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           loading="lazy"
         />
 
         {!available && (
-          <div className="product-soldout">Sold out</div>
+          <div className="absolute inset-0 bg-bg-site/80 flex items-center justify-center text-xs tracking-[0.2em] uppercase text-primary">
+            Sold out
+          </div>
         )}
 
         {category && (
-          <div className="product-tag">{category}</div>
+          <div className="absolute top-3 left-3 text-[10px] tracking-[0.25em] uppercase bg-bg-site/92 text-primary px-2 py-1 rounded-sm shadow-sm">
+            {category}
+          </div>
         )}
       </div>
 
-      <div className="product-body">
+      <div className="flex justify-between gap-4 pt-5">
         <div>
-          <h3 className="product-name font-display">{name}</h3>
-          <p className="product-desc">{description}</p>
+          <h3 className="text-lg font-display text-primary leading-snug">{name}</h3>
+          <p className="text-[12px] text-muted-fg mt-1 line-clamp-2 max-w-[20ch]">{description}</p>
         </div>
 
-        <div className="product-price">
+        <div className="font-display text-lg text-primary whitespace-nowrap">
           {formatNaira(price)}
         </div>
       </div>
