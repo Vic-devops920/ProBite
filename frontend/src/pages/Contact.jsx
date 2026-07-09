@@ -18,16 +18,16 @@ export default function Contact() {
   const mapSrc = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
 
   return (
-    <div className="container" style={{ paddingBlock: 96, maxWidth: 1400, marginInline: "auto" }}>
-      <div style={{ maxWidth: 640, marginBottom: 64 }}>
-        <div className="eyebrow section-eyebrow">Contact</div>
-        <h1 style={{ fontSize: "clamp(48px, 8vw, 80px)", lineHeight: 0.95 }}>
+    <div className="container py-24 max-w-[1400px] mx-auto px-6 md:px-12 lg:px-24">
+      <div className="mb-16 max-w-[640px]">
+        <div className="eyebrow mb-3 block">Contact</div>
+        <h1 className="text-5xl md:text-7xl lg:text-8xl font-display text-primary leading-[0.95] tracking-tight">
           Let&apos;s plan something delicious.
         </h1>
       </div>
 
-      <div className="contact-grid">
-        <div className="contact-list">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="flex flex-col gap-8">
           <Row
             icon={<Phone strokeWidth={1.5} size={18} />}
             label="Call us"
@@ -56,15 +56,15 @@ export default function Contact() {
 
 
           <div>
-            <div className="eyebrow" style={{ marginBottom: 16 }}>Follow</div>
+            <div className="eyebrow mb-4">Follow</div>
 
-            <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+            <div className="flex gap-4 flex-wrap">
               {content.instagram && (
                 <a
                   href={`https://instagram.com/${content.instagram}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="contact-social"
+                  className="flex items-center gap-3 border border-border px-5 py-3 rounded-sm text-[11px] tracking-[0.2em] uppercase hover:border-primary hover:text-primary transition-colors"
                 >
                   <FaInstagram size={16} />
                   @{content.instagram}
@@ -76,7 +76,7 @@ export default function Contact() {
                   href={`https://facebook.com/${content.facebook}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="contact-social"
+                  className="flex items-center gap-3 border border-border px-5 py-3 rounded-sm text-[11px] tracking-[0.2em] uppercase hover:border-primary hover:text-primary transition-colors"
                 >
                   <FaFacebook size={16} />
                   {content.facebook}
@@ -87,12 +87,13 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="map-wrap">
+        <div className="aspect-[4/3] lg:aspect-auto lg:min-h-[500px] rounded-sm overflow-hidden border border-border">
           <iframe
             title="ProBites Signature location"
             src={mapSrc}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
+            className="w-full h-full border-0"
           />
         </div>
       </div>
@@ -105,16 +106,16 @@ function Row({ icon, label, value, href }) {
     <>
       <div className="icon-box">{icon}</div>
       <div>
-        <div className="contact-label">{label}</div>
-        <div className="contact-value">{value}</div>
+        <div className="text-[10px] tracking-[0.25em] uppercase text-muted-fg">{label}</div>
+        <div className="font-display text-2xl text-primary mt-1">{value}</div>
       </div>
     </>
   );
 
   return (
-    <div className="contact-row">
+    <div className="flex gap-4 items-start">
       {href ? (
-        <a href={href} target="_blank" rel="noreferrer">
+        <a href={href} target="_blank" rel="noreferrer" className="flex gap-4 items-start transition-opacity hover:opacity-85">
           {body}
         </a>
       ) : (

@@ -21,28 +21,19 @@ export default function About() {
   ];
 
   return (
-    <div
-      className="container"
-      style={{ paddingBlock: 96, maxWidth: 1400, marginInline: "auto" }}
-    >
-      <div className="about-grid">
+    <div className="container py-24 max-w-[1400px] mx-auto px-6 md:px-12 lg:px-24">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
         {/* LEFT SIDE */}
         <div>
-          <div className="eyebrow section-eyebrow">About ProBites Signature</div>
+          <div className="eyebrow mb-3 block">About ProBites Signature</div>
 
-          <h1
-            style={{
-              fontSize: "clamp(48px, 8vw, 80px)",
-              lineHeight: 0.95,
-              marginBottom: 32,
-            }}
-          >
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-display text-primary leading-[0.95] tracking-tight mb-8">
             Premium bites,
             <br />
             professional taste.
           </h1>
 
-          <div className="about-text">
+          <div className="flex flex-col gap-5 text-muted-fg leading-relaxed">
             <p>
               {content?.about_body ||
                 "At ProBites Signature, every bite is crafted with care, consistency and a passion for premium flavour."}
@@ -63,37 +54,28 @@ export default function About() {
           </div>
 
           {/* FACTS */}
-          <div className="facts">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 mt-12">
             {facts.map((f, i) => (
-              <div key={i} className="fact">
-                <div className="fact-label">{f.k}</div>
-                <div className="fact-value">{f.v}</div>
+              <div key={i} className="border-l-2 border-accent pl-4">
+                <div className="text-[10px] tracking-[0.25em] uppercase text-muted-fg">{f.k}</div>
+                <div className="font-display text-xl text-primary mt-1">{f.v}</div>
               </div>
             ))}
           </div>
         </div>
 
         {/* RIGHT SIDE */}
-        <div className="about-img">
-          <img src={ABOUT_IMG} alt="ProBites Founder" />
+        <div className="relative aspect-[4/5] overflow-hidden rounded-sm shadow-md">
+          <img src={ABOUT_IMG} alt="ProBites Founder" className="w-full h-full object-cover" />
 
-          <div className="about-badge">
+          <div className="absolute bottom-6 left-6 right-6 bg-bg-site/95 backdrop-blur-xs p-5 rounded-sm border border-border shadow-md">
             <div className="eyebrow">Founder</div>
 
-            <div
-              className="font-display"
-              style={{ fontSize: 24, color: "var(--primary)" }}
-            >
+            <div className="font-display text-2xl text-primary mt-1">
               Madame ProBites
             </div>
 
-            <p
-              style={{
-                fontSize: 12,
-                color: "var(--muted-fg)",
-                marginTop: 4,
-              }}
-            >
+            <p className="text-xs text-muted-fg mt-1">
               Pastry chef · Abuja, Nigeria
             </p>
           </div>

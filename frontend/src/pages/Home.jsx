@@ -27,21 +27,23 @@ export default function Home() {
   return (
     <div>
       {/* HERO SECTION */}
-      <section>
-        <div className="hero container">
+      <section className="overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 py-12 lg:py-20 items-center max-w-[1400px] mx-auto px-6 md:px-12 lg:px-24 container">
           <div className="fade-up">
-            <div className="hero-eyebrow">
-              <Sparkles size={14} strokeWidth={1.5} style={{ color: "var(--accent)" }} />
+            <div className="inline-flex items-center gap-2 text-[11px] tracking-[0.3em] uppercase text-primary/70 mb-8">
+              <Sparkles size={14} strokeWidth={1.5} className="text-accent" />
               {content?.hero_eyebrow || "Premium Bites · Made in Abuja"}
             </div>
 
-            <h1>{content?.hero_title || "Bites that speak class."}</h1>
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-display text-primary leading-[0.95] tracking-tight mb-8">
+              {content?.hero_title || "Bites that speak class."}
+            </h1>
 
-            <p className="hero-sub">
+            <p className="text-lg text-muted-fg max-w-[440px] mb-10 leading-relaxed">
               {content?.hero_subtitle || "Handcrafted bites delivered with love across Abuja."}
             </p>
 
-            <div className="hero-actions">
+            <div className="flex flex-wrap gap-4">
               <Link to="/shop" className="btn btn-primary">
                 {content?.hero_cta || "Order Now"} <ArrowRight size={14} strokeWidth={1.5} />
               </Link>
@@ -49,37 +51,37 @@ export default function Home() {
               <Link to="/about" className="btn btn-outline">Our story</Link>
             </div>
 
-            <div className="hero-stats">
+            <div className="grid grid-cols-3 gap-6 max-w-[440px] mt-12">
               <div>
-                <div className="hero-stat-num">7</div>
-                <div className="hero-stat-label">Categories</div>
+                <div className="font-display text-3xl text-primary">7</div>
+                <div className="text-[10px] tracking-[0.2em] uppercase text-muted-fg">Categories</div>
               </div>
               <div>
-                <div className="hero-stat-num">500+</div>
-                <div className="hero-stat-label">Happy bites</div>
+                <div className="font-display text-3xl text-primary">500+</div>
+                <div className="text-[10px] tracking-[0.2em] uppercase text-muted-fg">Happy bites</div>
               </div>
               <div>
-                <div className="hero-stat-num">Abuja</div>
-                <div className="hero-stat-label">Delivered</div>
+                <div className="font-display text-3xl text-primary">Abuja</div>
+                <div className="text-[10px] tracking-[0.2em] uppercase text-muted-fg">Delivered</div>
               </div>
             </div>
           </div>
 
-          <div className="hero-img-wrap">
-            <div className="hero-img-glow" />
-            <div className="hero-img">
-              <img src={HERO_IMG} alt="ProBites Signature Hero" />
+          <div className="relative">
+            <div className="absolute inset-[-16px] bg-secondary/40 rounded-full blur-[40px]" />
+            <div className="relative aspect-square rounded-full overflow-hidden border-[10px] border-card shadow-lg">
+              <img src={HERO_IMG} alt="ProBites Signature Hero" className="w-full h-full object-cover" />
             </div>
 
-            <div className="hero-badge">
+            <div className="absolute bottom-[-24px] left-[-24px] bg-card border border-border p-4 flex items-center gap-3 rounded-sm shadow-lg">
               <img
                 src={LOGO}
                 alt="ProBites Logo"
-                style={{ width: 48, height: 48, objectFit: "contain" }}
+                className="w-12 h-12 object-contain"
               />
               <div>
                 <div className="eyebrow">Premium</div>
-                <div className="font-display" style={{ color: "var(--primary)", fontSize: 18 }}>
+                <div className="font-display text-primary text-lg">
                   Made with love
                 </div>
               </div>
@@ -88,13 +90,13 @@ export default function Home() {
         </div>
 
         {/* MARQUEE */}
-        <div className="marquee">
-          <div className="marquee-track">
+        <div className="border-y border-border bg-secondary/40 overflow-hidden py-5">
+          <div className="marquee-track font-display text-2xl text-primary/80">
             {["Cake", "Small Chops", "Chinchin", "Peanuts", "Yoghurt", "Cake Parfait", "Fruit Parfait"]
               .flatMap((w) => [w, w])
               .map((w, i) => (
-                <span key={i} style={{ display: "flex", alignItems: "center", gap: 48 }}>
-                  {w} <span className="dot">✦</span>
+                <span key={i} className="flex items-center gap-12">
+                  {w} <span className="text-accent">✦</span>
                 </span>
               ))}
           </div>
@@ -102,11 +104,11 @@ export default function Home() {
       </section>
 
       {/* FEATURED PRODUCTS */}
-      <section className="section container">
-        <div className="section-header">
+      <section className="py-24 max-w-[1400px] mx-auto px-6 md:px-12 lg:px-24 container">
+        <div className="flex flex-col gap-4 mb-16 items-start md:flex-row md:justify-between md:items-end">
           <div>
-            <div className="eyebrow section-eyebrow">The Signature Edit</div>
-            <h2>
+            <div className="eyebrow mb-3 block">The Signature Edit</div>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-primary leading-tight">
               Our most-loved bites,
               <br />
               beautifully boxed.
@@ -115,21 +117,13 @@ export default function Home() {
 
           <Link
             to="/shop"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              color: "var(--primary)",
-              fontSize: 11,
-              letterSpacing: "0.25em",
-              textTransform: "uppercase",
-            }}
+            className="inline-flex items-center gap-2 text-primary text-[11px] tracking-[0.25em] uppercase hover:opacity-85 transition-opacity"
           >
             View full menu <ArrowRight size={14} strokeWidth={1.5} />
           </Link>
         </div>
 
-        <div className="product-grid">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
           {products.length > 0 ? (
             products.map((p) => <ProductCard key={p.id} product={p} />)
           ) : (
@@ -139,37 +133,24 @@ export default function Home() {
       </section>
 
       {/* ABOUT SECTION */}
-      <section className="section-bg">
-        <div className="section container about-grid">
-          <div className="about-img">
-            <img src={ABOUT_IMG} alt="ProBites Founder" />
+      <section className="bg-secondary/30">
+        <div className="py-24 max-w-[1400px] mx-auto px-6 md:px-12 lg:px-24 container grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div className="aspect-[4/5] relative overflow-hidden rounded-sm">
+            <img src={ABOUT_IMG} alt="ProBites Founder" className="w-full h-full object-cover" />
           </div>
 
           <div>
-            <div className="eyebrow section-eyebrow">The maker</div>
-            <h2 className="mb-6">{content?.about_title || "Our Story"}</h2>
+            <div className="eyebrow mb-3 block">The maker</div>
+            <h2 className="text-4xl md:text-5xl font-display text-primary mb-6">{content?.about_title || "Our Story"}</h2>
 
-            <p
-              className="muted"
-              style={{ lineHeight: 1.7, marginBottom: 32, maxWidth: 520 }}
-            >
+            <p className="text-muted-fg leading-relaxed mb-8 max-w-[520px]">
               {content?.about_body ||
                 "ProBites Signature was born from a passion for handcrafted treats made with love."}
             </p>
 
             <Link
               to="/about"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                color: "var(--primary)",
-                fontSize: 11,
-                letterSpacing: "0.25em",
-                textTransform: "uppercase",
-                borderBottom: "1px solid var(--primary)",
-                paddingBottom: 4,
-              }}
+              className="inline-flex items-center gap-2 text-primary text-[11px] tracking-[0.25em] uppercase border-b border-primary pb-1 hover:opacity-85 transition-opacity"
             >
               Read full story <ArrowRight size={14} strokeWidth={1.5} />
             </Link>
@@ -178,30 +159,30 @@ export default function Home() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="section container">
-        <div style={{ textAlign: "center", marginBottom: 64 }}>
-          <div className="eyebrow section-eyebrow">Whispers from happy tables</div>
-          <h2>Loved across Abuja</h2>
+      <section className="py-24 max-w-[1400px] mx-auto px-6 md:px-12 lg:px-24 container">
+        <div className="text-center mb-16">
+          <div className="eyebrow mb-3 block">Whispers from happy tables</div>
+          <h2 className="text-4xl md:text-5xl font-display text-primary">Loved across Abuja</h2>
         </div>
 
-        <div className="testimonials">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.slice(0, 3).map((t) => (
-            <figure key={t.id} className="testimonial">
-              <div className="stars">
+            <figure key={t.id} className="bg-card border border-border p-8 rounded-sm flex flex-col">
+              <div className="text-accent flex gap-0.5 mb-4">
                 {Array.from({ length: t.rating || 5 }).map((_, i) => (
                   <Star key={i} size={14} fill="currentColor" strokeWidth={0} />
                 ))}
               </div>
 
-              <blockquote className="quote">"{t.quote}"</blockquote>
+              <blockquote className="font-display text-[19px] text-primary leading-snug mb-6 flex-1">"{t.quote}"</blockquote>
 
-              <figcaption className="quote-author">
+              <figcaption className="flex items-center gap-3 pt-4 border-t border-border mt-auto">
                 {t.image_url && (
-                  <img src={t.image_url} alt={t.name} className="quote-avatar" />
+                  <img src={t.image_url} alt={t.name} className="w-10 h-10 rounded-full object-cover" />
                 )}
                 <div>
-                  <div className="quote-name">{t.name}</div>
-                  <div className="quote-loc">{t.location}</div>
+                  <div className="text-sm text-primary font-medium">{t.name}</div>
+                  <div className="text-[11px] tracking-[0.2em] uppercase text-muted-fg">{t.location}</div>
                 </div>
               </figcaption>
             </figure>
@@ -210,13 +191,13 @@ export default function Home() {
       </section>
 
       {/* CTA BANNER */}
-      <section className="container" style={{ paddingBottom: 96 }}>
-        <div className="cta-banner">
-          <div className="cta-eyebrow">Order with a tap</div>
+      <section className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-24 container pb-24">
+        <div className="bg-primary text-primary-fg py-20 px-8 rounded-sm text-center">
+          <div className="text-[11px] tracking-[0.3em] uppercase opacity-70 mb-4">Order with a tap</div>
 
-          <h2 style={{ fontSize: "clamp(36px, 5vw, 56px)" }}>Hungry yet?</h2>
+          <h2 className="text-4xl md:text-6xl font-display text-white mb-6">Hungry yet?</h2>
 
-          <p className="cta-sub">
+          <p className="opacity-85 max-w-[440px] mx-auto mb-10 text-sm">
             Browse the full menu and have ProBites delivered to your address in Abuja today.
           </p>
 
